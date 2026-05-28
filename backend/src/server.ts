@@ -12,11 +12,10 @@ mongoose.connect(databaseUrl)
   .then(() => console.log('✅ Connected to MongoDB Successfully'))
   .catch((err) => console.error('❌ MongoDB Connection Error:', err));
 
-// 2. Production-Ready CORS Setup
+// 2. Production-Ready CORS Setup (Supports dynamic Vercel preview links!)
 const allowedOrigins = [
   'http://localhost:5173',
-  'https://she-can-foundation-q5mk4k2si-techno5.vercel.app',
-  'https://she-can-foundation-techno5.vercel.app'
+  'https://she-can-foundation-techno5.vercel.app' // Your main production domain
 ];
 
 app.use(cors({
@@ -24,7 +23,8 @@ app.use(cors({
     // Allow server-to-server or tools like Postman (where origin is undefined)
     if (!origin) return callback(null, true);
     
-    if (allowedOrigins.indexOf(origin) !== -1) {
+    // Check if the origin is explicitly listed OR if it's a dynamic Vercel deployment link
+    if (allowedOrigins.indexOf(origin) !== -1 || origin.endsWith('.vercel.app')) {
       return callback(null, true);
     } else {
       return callback(new Error('Blocked by CORS policy'), false);
