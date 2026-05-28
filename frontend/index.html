@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>She Can Foundation - Application</title>
+    <!-- Tailwind CSS Engine -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#0f0f11] min-h-screen flex items-center justify-center p-4 antialiased">
+    
+    <!-- Main Card Container -->
+    <div class="bg-[#18181c] rounded-2xl shadow-2xl w-full max-w-137.5 overflow-hidden border border-[#26262b]">
+        
+        <!-- Header Gradient Section (Teal to Blue to Purple) containing titles and descriptions -->
+        <div style="background: linear-gradient(135deg, #11998e 0%, #1f72b6 50%, #663399 100%); padding: 32px 30px 24px 30px;" class="text-white">
+            <!-- Branding Row -->
+            <div class="flex items-center gap-3">
+                <!-- Circular Icon/Logo Badge -->
+                <div style="background-color: rgba(255, 255, 255, 0.2);" class="text-xl w-10 h-10 rounded-full flex items-center justify-center font-sans select-none">
+                    🌱
+                </div>
+                <div>
+                    <h2 style="color: #ffffff !important;" class="text-2xl font-bold tracking-wide leading-none">She Can Foundation</h2>
+                    <p style="color: #e2e8f0 !important;" class="text-xs font-medium opacity-80 mt-1">Empowering women, building futures</p>
+                </div>
+            </div>
+
+            <!-- "Get in Touch" Section nested right inside the gradient -->
+            <div class="mt-8">
+                <h3 style="color: #ffffff !important;" class="text-xl font-bold tracking-wide">Get in Touch</h3>
+                <p style="color: #f1f5f9 !important;" class="text-xs opacity-90 mt-1">We'd love to hear from you — send us a message below</p>
+            </div>
+        </div>
+        
+        <!-- Form Fields Area (Dark Background) -->
+        <div class="p-8 pt-6">
+            
+            <!-- Dynamic Success Message Alert -->
+            <div id="successMessage" class="hidden bg-emerald-500/10 border border-emerald-500 text-emerald-400 px-4 py-3 rounded-xl mb-5 text-center text-sm font-medium">
+                Form Submitted Successfully! 🎉
+            </div>
+
+            <!-- Main Input Form -->
+            <form id="contactForm" class="space-y-5 text-gray-200">
+                
+                <!-- Dual Grid Row: First & Last Name -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-medium text-gray-300 mb-1.5">First name <span class="text-red-400">*</span></label>
+                        <input type="text" id="firstName" required placeholder="e.g. Priya" class="w-full p-3 bg-[#232329] border border-[#3a3a44] rounded-lg text-sm text-white placeholder-gray-500 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none transition duration-150">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-300 mb-1.5">Last name <span class="text-red-400">*</span></label>
+                        <input type="text" id="lastName" required placeholder="e.g. Sharma" class="w-full p-3 bg-[#232329] border border-[#3a3a44] rounded-lg text-sm text-white placeholder-gray-500 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none transition duration-150">
+                    </div>
+                </div>
+
+                <!-- Email Row -->
+                <div>
+                    <label class="block text-xs font-medium text-gray-300 mb-1.5">Email address <span class="text-red-400">*</span></label>
+                    <input type="email" id="email" required placeholder="you@example.com" class="w-full p-3 bg-[#232329] border border-[#3a3a44] rounded-lg text-sm text-white placeholder-gray-500 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none transition duration-150">
+                </div>
+
+                <!-- Phone Number Row -->
+                <div>
+                    <label class="block text-xs font-medium text-gray-300 mb-1.5">Phone number</label>
+                    <input type="tel" id="phoneNumber" placeholder="+91 98765 43210" class="w-full p-3 bg-[#232329] border border-[#3a3a44] rounded-lg text-sm text-white placeholder-gray-500 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none transition duration-150">
+                </div>
+
+                <!-- Topic Selector Dropdown -->
+                <div>
+                    <label class="block text-xs font-medium text-gray-300 mb-1.5">Topic <span class="text-red-400">*</span></label>
+                    <select id="topic" required class="w-full p-3 bg-[#232329] border border-[#3a3a44] rounded-lg text-sm text-white focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none transition duration-150 cursor-pointer">
+                        <option value="" disabled selected>— Select a topic —</option>
+                        <option value="Volunteer opportunities">Volunteer opportunities</option>
+                        <option value="Donations & funding">Donations & funding</option>
+                        <option value="Partnerships">Partnerships</option>
+                        <option value="Programs & workshops">Programs & workshops</option>
+                        <option value="Media & press">Media & press</option>
+                        <option value="General inquiry">General inquiry</option>
+                    </select>
+                </div>
+
+                <!-- Textarea Message Row -->
+                <div>
+                    <label class="block text-xs font-medium text-gray-300 mb-1.5">Message <span class="text-red-400">*</span></label>
+                    <textarea id="message" required rows="4" placeholder="Write your message here..." class="w-full p-3 bg-[#232329] border border-[#3a3a44] rounded-lg text-sm text-white placeholder-gray-500 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none transition duration-150 resize-y"></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="submitBtn" class="w-full bg-white hover:bg-gray-100 text-[#111] font-semibold py-3 px-4 rounded-lg text-sm shadow-md transition duration-200 mt-2 active:scale-[0.99]">
+                    🚀 Send message
+                </button>
+            </form>
+
+            <!-- Card Navigation Footer Link to Admin Panel -->
+            <div class="mt-8 pt-5 border-t border-[#26262b]/60 flex items-center justify-between text-xs text-gray-500">
+                <span class="flex items-center gap-1.5 select-none">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Secure System Interface
+                </span>
+                <a href="/admin.html" class="text-emerald-400/80 hover:text-emerald-300 font-medium transition flex items-center gap-1 hover:underline decoration-emerald-500/30 underline-offset-4">
+                    Access Admin Panel 🛡️
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Script connection to your main.ts logic file -->
+    <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
