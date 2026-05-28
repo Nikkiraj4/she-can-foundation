@@ -5,21 +5,36 @@ import mongoose from 'mongoose';
 
 const app = express();
 
-mongoose.connect('mongodb://127.0.0.1:27017/sheCanDB')
+// 1. Dynamic Database Connection: Fallback to local only if MONGODB_URI isn't provided by Render
+const databaseUrl = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/sheCanDB';
+
+mongoose.connect(databaseUrl)
   .then(() => console.log('✅ Connected to MongoDB Successfully'))
   .catch((err) => console.error('❌ MongoDB Connection Error:', err));
 
+// 2. Production-Ready CORS Setup
+const allowedOrigins = [
+  'http://localhost:5173',
+  'https://she-can-foundation-q5mk4k2si-techno5.vercel.app',
+  'https://she-can-foundation-techno5.vercel.app'
+];
 
 app.use(cors({
-  origin: 'http://localhost:5173', 
+  origin: function (origin, callback) {
+    // Allow server-to-server or tools like Postman (where origin is undefined)
+    if (!origin) return callback(null, true);
+    
+    if (allowedOrigins.indexOf(origin) !== -1) {
+      return callback(null, true);
+    } else {
+      return callback(new Error('Blocked by CORS policy'), false);
+    }
+  },
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   credentials: true
 }));
 
-
 app.use(express.json());
-
-
 
 // --- GET Route:  ---
 app.get('/api/admin/submissions', async (req, res) => {
@@ -36,7 +51,6 @@ app.post('/api/submissions', async (req, res) => {
   try {
     const { firstName, lastName, email, phoneNumber, topic, message } = req.body;
 
-    
     const newSubmission = new Submission({
       firstName,
       lastName,
@@ -46,7 +60,6 @@ app.post('/api/submissions', async (req, res) => {
       message
     });
 
-    
     await newSubmission.save();
     res.status(201).json({ message: 'Submission saved successfully!' });
   } catch (error) {
@@ -55,7 +68,8 @@ app.post('/api/submissions', async (req, res) => {
   }
 });
 
-
-app.listen(3000, () => {
-  console.log('🚀 Backend running smoothly on http://localhost:3000');
+// 3. Dynamic Port Binding: Render automatically assigns a random port via process.env.PORT
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`🚀 Backend running smoothly on port ${PORT}`);
 });
